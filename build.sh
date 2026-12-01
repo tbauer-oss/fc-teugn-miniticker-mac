@@ -34,7 +34,7 @@ iconutil -c icns "$OUTPUT/Club.iconset" -o "$APP/Contents/Resources/Club.icns"
 # and does not claim Gatekeeper approval or Apple notarization.
 codesign --force --sign - "$APP"
 codesign --verify --deep --strict --verbose=2 "$APP"
-ZIP="$OUTPUT/FC-Teugn-Miniticker-0.1.0-mac-universal-TEST.zip"
+ZIP="$OUTPUT/FC-Teugn-Miniticker-0.1.1-mac-universal-TEST.zip"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 shasum -a 256 "$ZIP" > "$OUTPUT/SHA256.txt"
 printf '\nMac test artifact: %s\n' "$ZIP"

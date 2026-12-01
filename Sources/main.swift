@@ -135,7 +135,7 @@ final class TickerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
         web.isHidden = false; statusText.isHidden = true
         window.makeKeyAndOrderFront(nil)
         web.loadHTMLString("<!doctype html><meta charset=utf-8><p id=fixture>Mac-WebKit-Test</p>", baseURL: nil)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 45) { fatalError("Mac WebKit/login smoke test timed out") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 45) { fatalError("Mac WebKit/public display smoke test timed out") }
     }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard smokePhase == "fixture" else { return }
@@ -143,7 +143,7 @@ final class TickerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
             precondition(error == nil && value as? String == "Mac-WebKit-Test")
             print("Native Mac window, menu, topmost, controls, error state and WebKit startup passed.")
             fflush(stdout)
-            self.smokePhase = "login"
+            self.smokePhase = "public-display"
             self.reconnect()
         }
     }
@@ -223,7 +223,7 @@ final class TickerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
     }
     @objc private func openWebsite() { NSWorkspace.shared.open(URL(string: TickerPolicy.origin + "/#/liveticker")!) }
     @objc private func about() {
-        let alert = NSAlert(); alert.messageText = "FC Teugn · Miniticker 0.1.0"
+        let alert = NSAlert(); alert.messageText = "FC Teugn · Miniticker 0.1.1"
         alert.informativeText = "Mac-Testversion. Original-BFV-Widget: Ergebnis mit Wappen oder vollständiger Ticker. Der letzte Ticker kann ein beendetes Spiel sein.\n\nDas Programm muss laufen; bei schlafendem oder ausgeschaltetem Mac gibt es keine Aktualisierung. Zusätzlicher Verbindungsaufbau alle fünf Minuten.\n\nAutomatische Tor-/Ereignisbenachrichtigungen sind nicht enthalten.\n\nDesigned by Tobias Bauer"; alert.runModal()
     }
     @objc private func quit() { quitting = true; NSApplication.shared.terminate(nil) }
@@ -241,18 +241,19 @@ final class TickerApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
               let body = message.body as? [String: Any], let type = body["type"] as? String else { return }
         switch type {
         case "ready": ready = true; failed = false; web.isHidden = false; statusText.isHidden = true; modeControl.isEnabled = true; setView(selectedView)
-        case "login":
-            ready = false; failed = false; statusText.isHidden = true; web.isHidden = false; modeControl.isEnabled = false
-            window.setContentSize(NSSize(width: 440, height: 620)); clampWindow()
             #if CI_SMOKE_TEST
-            if smokePhase == "login" {
-                precondition(!ready && !web.isHidden && !modeControl.isEnabled)
-                precondition(window.contentView!.bounds.width == 440)
-                print("Protected demo login and trusted WebKit message bridge passed. No credentials submitted.")
+            if smokePhase == "public-display" {
+                precondition(ready && !web.isHidden && modeControl.isEnabled)
+                precondition(TickerPolicy.bridgeSource(web.url))
+                print("Public FC Teugn display and trusted WebKit message bridge passed.")
                 fflush(stdout)
                 NSApplication.shared.terminate(nil)
             }
             #endif
+        case "login":
+            ready = false; failed = false; statusText.isHidden = true; web.isHidden = false; modeControl.isEnabled = false
+            window.setContentSize(NSSize(width: 440, height: 620)); clampWindow()
+
         case "error": connectionFailed()
         default: break
         }

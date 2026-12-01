@@ -1,8 +1,8 @@
 import Foundation
 
 enum TickerPolicy {
-    static let origin = "https://fc-teugn-demo.75.119.147.66.sslip.io"
-    static let host = "fc-teugn-demo.75.119.147.66.sslip.io"
+    static let origin = "https://fc-teugn.de"
+    static let host = "fc-teugn.de"
     static let displayURL = URL(string: origin + "/desktop-ticker/")!
 
     static func secureURL(_ url: URL?) -> Bool {

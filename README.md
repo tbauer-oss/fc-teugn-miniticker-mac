@@ -1,50 +1,40 @@
-# FC Teugn Miniticker · Mac-Testversion 0.1.0
+# FC Teugn Miniticker · Mac-Testversion 0.1.1
 
 Native AppKit-/WebKit-App, macOS 13+, Universal-Binary für Intel und Apple Silicon.
-Am 14.10.2026 auf einem macOS-Cloudrechner für beide Architekturen kompiliert.
-Die fertige ZIP wird als Testversion auf der geschützten Vereins-Demoseite angeboten.
 
-Implementiert: Ergebnis/Wappen oder vollständiger originaler BFV-Ticker, verschiebbares
-Fenster, optional im Vordergrund, Weiterlaufen über ein Symbol in der Mac-Menüleiste,
-geschützte Demo-Anmeldung, Wiederverbindung und erneutes Laden alle fünf Minuten.
-Kein Autostart, keine Passwörter im Paket, keine automatischen Torbenachrichtigungen.
-Mac und App müssen laufen. Eine schlafende oder ausgeschaltete Maschine aktualisiert nicht.
+Version 0.1.1 verwendet die dauerhafte Vereinsadresse `https://fc-teugn.de`.
+Sie ersetzt Version 0.1.0, die noch an die inzwischen stillgelegte Serveradresse
+gebunden war. Zum Aktualisieren die neue App herunterladen und die bisherige ersetzen.
 
-## Cloud-Build
+Download: https://fc-teugn.de/#/ticker-pc
 
-Dieses Verzeichnis ist bewusst ein eigenständiges Build-Paket. Nur diese Dateien
-gehören in ein separates öffentliches Miniticker-Repository; keine Vereinsdaten, CMS-Inhalte,
-Zugangscodes, Serverzugänge oder das übrige FC-Teugn-Projekt werden übertragen.
+## Funktionen
 
-`.github/workflows/mac-test.yml` läuft ausschließlich nach manuellem Start, auf einem
-normalen GitHub-Mac-Runner, maximal 10 Minuten. Aufbewahrung der kleinen App-ZIP: ein Tag.
-Der Standard-Mac-Runner ist für öffentliche Repositories kostenlos. Dieser Build
-verwendet keine kostenpflichtigen größeren Runner und keinen eigenen Mac.
+Ergebnis und Wappen oder vollständiger BFV-Ticker, verschiebbares Fenster,
+optional im Vordergrund und Weiterlaufen über ein Symbol in der Mac-Menüleiste.
+Die Anzeige wird regelmäßig neu verbunden. Die App muss laufen.
+Keine Passwörter im Paket, kein Autostart und keine nativen Torbenachrichtigungen.
 
-`bash build.sh` kompiliert beide Prozessorvarianten, führt URL-/Bridge-Regeltests auf
-der Runner-Architektur aus, prüft das Universal-Binary und die lokale Ad-hoc-Signatur
-und erzeugt die App-ZIP samt SHA-256. Ein separater Testprozess startet das native
-Fenster, prüft Menü, Vordergrund-Option, Ansichtsauswahl und WebKit. Zusätzlich wird
-die echte geschützte Demo-Anmeldung einschließlich der begrenzten Nachrichtenbrücke
-ohne Eingabe von Zugangsdaten geprüft. Diese Prüfungen bestanden auf dem Intel-Runner.
-Die Apple-Silicon-Ausgabe wurde kompiliert, aber nicht auf Apple Silicon ausgeführt.
-Ein visueller Mac-Bedienungstest und die angemeldete BFV-Anzeige am Mac stehen noch aus.
+## Build und Prüfung
 
-Das Originalwidget wird ausschließlich auf der registrierten Contabo-Demo geladen.
-Eine eng begrenzte WebKit-Brücke übernimmt deren vorhandene Anmelde-/Ladestatusmeldungen.
-Fremde Frames dürfen keine nativen Befehle auslösen; Uploads, Medienberechtigungen und
-fremde Top-Level-Navigation sind gesperrt. HTTPS-Zertifikatsprüfung bleibt aktiv.
+Dieses eigenständige Repository enthält ausschließlich den Mac-Miniticker.
+`bash build.sh` benötigt macOS mit Xcode-Kommandozeilenwerkzeugen. Es kompiliert
+für Intel und Apple Silicon und prüft URL-Freigaben, die begrenzte WebKit-Brücke,
+Fenster, Menü, Vordergrund-Option, Ansichten und den öffentlichen Webseitenaufruf.
+Die Ausgabe erhält eine lokale Ad-hoc-Signatur und eine SHA-256-Prüfsumme.
 
-## Veröffentlichung
+Der Workflow `.github/workflows/mac-test.yml` startet ausschließlich manuell
+auf einem Standard-Mac-Runner, mit zehn Minuten Zeitlimit und einem Tag
+Aufbewahrung des Build-Artefakts. Die ausführbaren Prüfungen laufen auf Intel;
+Apple Silicon wird kompiliert. Ein manueller Bedienungstest auf einem echten Mac
+wird dadurch nicht ersetzt.
 
-Erfolgreicher Build: https://github.com/tbauer-oss/fc-teugn-miniticker-mac/actions/runs/38532193147
+## Sicherheit und Verteilung
 
-Download: https://fc-teugn-demo.75.119.147.66.sslip.io/#/ticker-pc
+Nur die eigene HTTPS-Anzeige darf die native Nachrichtenbrücke verwenden.
+Externe Links sind auf die Vereinsseite und BFV begrenzt. Medienberechtigungen,
+Uploads und fremde Top-Level-Navigation sind gesperrt. TLS-Prüfung bleibt aktiv.
 
-Eine Ad-hoc-Signatur bestätigt keinen Herausgeber. Für die reguläre Verteilung mit
-Developer ID und Apple-Notarisierung wird ein entsprechendes Apple-Entwicklerkonto benötigt.
-Das Build-Skript deaktiviert keine macOS-Sicherheitsfunktionen und entfernt keine Quarantäne.
-
-Die App ist an `fc-teugn-demo.75.119.147.66.sslip.io` gebunden. Beim Domainumzug wird
-eine neue App-Version benötigt. Angezeigt werden die letzten beim BFV verfügbaren
-Tickerdaten, gegebenenfalls eines bereits beendeten Spiels.
+Die lokale Ad-hoc-Signatur bestätigt keinen Herausgeber. Eine Apple-Developer-ID
+und Notarisierung sind noch nicht vorhanden; macOS kann das Öffnen blockieren.
+Das Build-Skript deaktiviert keine Sicherheitsfunktionen und entfernt keine Quarantäne.

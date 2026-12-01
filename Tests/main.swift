@@ -4,6 +4,8 @@ var checks = 0
 func check(_ value: Bool, _ description: String) {
     guard value else { fatalError(description) }; checks += 1
 }
+check(TickerPolicy.origin == "https://fc-teugn.de", "Stable production domain")
+check(!TickerPolicy.sameSite(URL(string: "https://fc-teugn-demo.75.119.147.66.sslip.io/desktop-ticker/")), "Retired server must not be trusted")
 check(TickerPolicy.sameSite(TickerPolicy.displayURL), "Own HTTPS display must load")
 check(TickerPolicy.bridgeSource(TickerPolicy.displayURL), "Own display must send bridge messages")
 for path in ["/", "/redaktion", "/desktop-ticker/fake", "/desktop-ticker/index.html"] {
